@@ -62,7 +62,7 @@ The findings point to delivery performance as an important area for eCommerce bu
 
 The project also includes a Power BI dashboard presenting the analysis.
 
-[Olist Power BI Dashboard (PDF)](https://github.com/NellyDyulgerova/Power-BI-Dashboard/blob/eab8e47b89fdabc567575c76dd2a73e89e70ff22/Olist%20Dashboard_3.pdf)
+[Olist Power BI Dashboard (PDF)](https://github.com/n-dyulgerova/customer_satisfaction_olist/blob/c7562d1d3baba2f8aa3d2a9dec169efb3a2e463c/images/powerbi_dashboard2.png)
 
 ## Tools
 
@@ -70,10 +70,9 @@ SQL, Python, Pandas, Seaborn, Matplotlib, Scikit-learn, Statsmodels, Power BI
 
 ## Dataset
 
-The project uses the public datasets provided by Olist:
+The project uses the public dataset provided by Olist:
 
 - [Brazilian E-Commerce Public Dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce)
-- [Olist Marketing Funnel Dataset](https://www.kaggle.com/datasets/olistbr/marketing-funnel-olist)
 
 ## Project Files
 
