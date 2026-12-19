@@ -1,38 +1,80 @@
-# Factors Influencing Customer Satisfaction in E-Commerce (Olist)
+# Customer Satisfaction Analysis | Olist Store
 
-Data analysis project investigating what drives customer satisfaction (CSAT) for Olist, a Brazilian online marketplace, using the public Olist e-commerce dataset.
+This project looks at customer satisfaction in the Brazilian eCommerce marketplace Olist. The aim was to understand which factors have the greatest influence on customer reviews and whether delivery performance, product characteristics, price or other order-related variables affect the customer experience.
 
-## Question
+The project was completed as a team-based final assignment during my Data Analyst course.
 
-### What factors — delivery, price, product characteristics, sellers — most influence whether a customer leaves a high review score (4-5 stars)?
+## Goal
 
-## Approach
-* Data prep (SQL + Python): joined 7 raw tables (orders, items, customers, products, reviews, sellers), cleaned inconsistent categories, timestamps, and missing values.
-* Feature engineering: created delivery-time metrics (approval time, time to carrier, time to customer, delivery delay), order size, seller and product-category performance rankings, and a binary "satisfied" target.
-* Analysis: linear & logistic regression, multiple regression, and Random Forest (regressor + classifier) to identify the strongest drivers of satisfaction; K-means clustering for customer segmentation.
-  
-## Tools: Python (pandas, scikit-learn, statsmodels, seaborn), SQL, Power BI.
+Identify the main factors influencing customer satisfaction and explore how eCommerce businesses can use this information to improve their delivery processes and customer experience.
 
-## Key Findings
-Delivery delay and total delivery time are the two biggest drivers of customer satisfaction — the longer or later an order arrives, the lower the review score.
-Secondary factors (product weight, freight cost, payment installments, seller/product-category quality) have a smaller but measurable effect.
-Customer segments identified via clustering differ mainly by spend level and region.
+## Data Preparation
 
-## Business Recommendation
-Improving delivery speed and reliability — especially avoiding delays past the estimated date — is the highest-leverage lever for boosting customer satisfaction.
+The analysis uses Olist's public Brazilian eCommerce dataset, which contains information about orders, customers, sellers, products, payments and reviews from 2016 to 2018.
 
-## Power BI Dashboard
-To complement the Python/SQL analysis, I built an interactive Power BI dashboard to make the findings accessible to non-technical stakeholders.
+The original data was provided in several related tables. The relevant tables were joined in SQL and then imported into Python for further preparation and analysis.
 
-![Power BI Dashboard](images/powerbi_dashboard2.png)
+The preparation included:
+- Reviewing missing and inconsistent values
+- Checking order status timestamps and data formats
+- Removing fields that were not relevant to the analysis
+- Replacing missing product categories with "other"
+- Creating a final dataset from the orders, order items, customers, products, category translations, reviews and sellers tables
 
-What it shows:
+Payment data was also analysed separately.
 
-* Overview KPIs — total revenue (15.84M), total sales (13.59M), and average rating (4.03)
-* Review score distribution, showing the majority of orders (56%) receive a 5-star rating
-* Revenue and order volume trends by month
-* Average delivery time by review score, confirming faster deliveries correlate with higher ratings
-* Average freight value by review score, showing higher shipping costs align with lower ratings
-* Top 5 product categories by review score
-* Customer distribution by state (São Paulo and Rio de Janeiro dominate)
+## Methodology
 
+The analysis combined descriptive statistics and predictive modelling.
+
+Several time-related variables were created to examine the different stages of the order process:
+- Order approval time
+- Time from approval to carrier
+- Carrier-to-customer delivery time
+- Total delivery time
+- Order delay compared with the estimated delivery date
+
+Other factors were also tested, including freight value, product dimensions and weight, product photos and description, price, payment installments, distance between buyer and seller, order size, seller performance and product category performance.
+
+Customer reviews were analysed in two ways:
+- The original review score, from 1 to 5
+- A binary satisfaction variable, where scores of 4 or 5 were treated as positive reviews
+
+The predictive analysis included:
+- Linear regression
+- Logistic regression
+- Multiple linear regression
+- Multiple logistic regression
+- Random Forest Regressor
+- Random Forest Classifier
+
+K-means clustering was also used for customer segmentation.
+
+## Results
+
+The analysis highlighted **order delay and total delivery time** as the two main factors influencing customer satisfaction.
+
+The Random Forest Classifier was also used to assess the relative importance of the other variables included in the analysis.
+
+The findings point to delivery performance as an important area for eCommerce businesses to monitor when working to improve customer experience.
+
+## Dashboard
+
+The project also includes a Power BI dashboard presenting the analysis.
+
+[Olist Power BI Dashboard (PDF)](https://github.com/NellyDyulgerova/Power-BI-Dashboard/blob/eab8e47b89fdabc567575c76dd2a73e89e70ff22/Olist%20Dashboard_3.pdf)
+
+## Tools
+
+SQL, Python, Pandas, Seaborn, Matplotlib, Scikit-learn, Statsmodels, Power BI
+
+## Dataset
+
+The project uses the public datasets provided by Olist:
+
+- [Brazilian E-Commerce Public Dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce)
+- [Olist Marketing Funnel Dataset](https://www.kaggle.com/datasets/olistbr/marketing-funnel-olist)
+
+## Project Files
+
+- [Python Analysis](Technical_Submission_Final.ipynb)
